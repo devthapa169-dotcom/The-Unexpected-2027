@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=20261231-puzzle2">
 </head>
 <body>
   <main id="app" aria-live="polite">
@@ -23,7 +23,8 @@
           <label for="friend-name">YOUR NAME</label>
           <input id="friend-name" name="name" type="text" maxlength="40" placeholder="Enter your name" required autocomplete="off">
           <label for="access-code">YOUR PUZZLE ANSWER</label>
-          <input id="access-code" name="answer" type="text" maxlength="80" placeholder="Trust your gut and answer it…" required autocomplete="off" autocapitalize="off" spellcheck="false">
+          <input id="access-code" name="answer" type="text" maxlength="80" placeholder="Enter your answer…" required autocomplete="off" autocapitalize="off" spellcheck="false">
+          <div id="puzzle-hint" class="puzzle-hint" aria-live="polite">Your personal clue will appear here.</div>
           <p class="tiny-note">Trust your gut and answer it. Don't overthink! 😂</p>
           <p class="tiny-note">Asking anyone for the answer or password is strictly forbidden. No hints, no cheating — khud ke dimaag se answer dena hai! 🤫</p>
           <button id="enter-button" type="submit">UNLOCK YOUR SURPRISE <span aria-hidden="true">↗</span></button>
@@ -105,6 +106,6 @@
       </div>
     </section>
   </main>
-  <script src="script.js"></script>
+  <script src="script.js?v=20261231-puzzle2"></script>
 </body>
 </html>
