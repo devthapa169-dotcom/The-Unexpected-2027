@@ -123,7 +123,7 @@ function beginLaunch() {
   // Let the rocket settle into view before the camera follows its slower ascent.
   window.setTimeout(() => rocket.classList.add('fly'), 650);
   // The full-screen burst begins after the rocket has cleared the upper edge.
-  window.setTimeout(startBurst, 6500);
+  window.setTimeout(startBurst, 7000);
 }
 
 launchScreen.addEventListener('click', beginLaunch);
