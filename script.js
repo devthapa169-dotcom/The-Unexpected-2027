@@ -117,16 +117,15 @@ function beginLaunch() {
   $('.launch-caption').style.opacity = '0';
   rocket.style.top = '68%';
 
-  // The rocket first enters the visible sky, then the camera progressively pushes in.
-  launchScreen.classList.add('camera-zoom');
+  // No zoom: the sky pans with the rocket to simulate a camera tracking its ascent.
   document.querySelectorAll('.sky-stars').forEach((stars, index) => {
     stars.style.transition = 'transform 8.2s cubic-bezier(.35,.05,.2,1), opacity 8.2s';
-    stars.style.transform = `translateY(${index ? 115 : 85}vh) scale(2.35)`;
+    stars.style.transform = `translateY(${index ? 155 : 125}vh)`;
     stars.style.opacity = '1';
   });
 
   window.setTimeout(() => rocket.classList.add('fly'), 120);
-  // Build a sense of acceleration with long star trails during the final ascent.
+  // The camera-follow phase gives way to a rapid ascent with increasingly long star trails.
   window.setTimeout(() => launchScreen.classList.add('speeding'), 4400);
   // The rocket clears the top edge before the large burst begins.
   window.setTimeout(startBurst, 9000);
