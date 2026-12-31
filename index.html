@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b18">
+  <meta name="description" content="A little unexpected New Year surprise.">
+  <title>The Unexpected — 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="app" aria-live="polite">
+    <section id="login-screen" class="screen login-screen">
+      <div class="login-orbit orbit-one"></div><div class="login-orbit orbit-two"></div>
+      <div class="login-card">
+        <p class="eyebrow">A LITTLE SOMETHING FOR YOU</p>
+        <h1>THE <span>UNEXPECTED</span></h1>
+        <p class="login-copy">Some surprises are better when they're meant just for you.</p>
+        <form id="login-form" autocomplete="off">
+          <label for="friend-name">YOUR NAME</label>
+          <input id="friend-name" name="name" type="text" maxlength="40" placeholder="Enter your name" required autocomplete="off">
+          <label for="access-code">YOUR SECRET CODE</label>
+          <input id="access-code" name="code" type="password" maxlength="12" placeholder="8-character code" required autocomplete="one-time-code">
+          <button id="enter-button" type="submit">UNLOCK YOUR SURPRISE <span aria-hidden="true">↗</span></button>
+          <p id="login-error" class="login-error" role="alert"></p>
+        </form>
+        <p class="tiny-note">This little moment is reserved for you.</p>
+      </div>
+      <div class="login-bottom">MADE WITH A LITTLE EXTRA THOUGHT · 2027</div>
+    </section>
+
+    <section id="intro-white" class="screen intro-screen intro-white hidden" aria-hidden="true">
+      <div class="intro-line"></div><h2>It's <span>1</span> January!</h2><p>A new beginning, just a little differently.</p>
+    </section>
+    <section id="intro-dark" class="screen intro-screen intro-dark hidden" aria-hidden="true">
+      <div class="dark-glow"></div><p class="intro-kicker">A NEW YEAR. A NEW PAGE.</p>
+      <h2>New calendar,<br><em>same favorite person.</em></h2>
+    </section>
+
+    <section id="launch-screen" class="screen launch-screen hidden" aria-hidden="true">
+      <div class="sky-stars stars-back"></div><div class="sky-stars stars-front"></div>
+      <div class="launch-horizon"></div>
+      <div id="rocket" class="rocket" aria-hidden="true">
+        <svg viewBox="0 0 100 150" role="presentation">
+          <path d="M50 5 C31 25 26 48 27 83 L73 83 C74 48 69 25 50 5Z" fill="#f3eee4"/>
+          <path d="M50 5 C42 16 37 27 34 39 L66 39 C63 27 58 16 50 5Z" fill="#d7b879"/>
+          <circle cx="50" cy="55" r="10" fill="#17233c" stroke="#d7b879" stroke-width="4"/>
+          <path d="M27 69 L9 100 L29 91 L34 82Z" fill="#d7b879"/>
+          <path d="M73 69 L91 100 L71 91 L66 82Z" fill="#d7b879"/>
+          <path d="M37 82 L63 82 L59 102 L41 102Z" fill="#c67b83"/>
+          <path d="M42 102 C40 117 45 132 50 145 C55 132 60 117 58 102Z" fill="#f4bd78"/>
+          <path d="M46 103 C46 116 48 124 50 132 C52 124 54 116 54 103Z" fill="#fff0bd"/>
+        </svg>
+      </div>
+      <div id="launch-prompt" class="launch-prompt"><span>SWIPE UP OR TAP</span><i></i></div>
+      <p class="launch-caption">MAKE A WISH</p>
+    </section>
+
+    <canvas id="burst-canvas" class="burst-canvas hidden" aria-hidden="true"></canvas>
+    <section id="finale-screen" class="screen finale-screen hidden" aria-hidden="true">
+      <div id="fireworks" class="fireworks" aria-hidden="true"></div>
+      <div class="finale-grain"></div>
+      <div class="finale-content">
+        <p class="finale-overline">A BRAND NEW CHAPTER BEGINS</p>
+        <div class="gold-rule"><span>✦</span></div>
+        <h1>HAPPY NEW YEAR<br><em>dear <span id="final-name">you</span></em></h1>
+        <p class="finale-wish">May this year surprise you in the loveliest ways.</p>
+        <div class="message-card">
+          <span class="message-mark">“</span>
+          <p id="personal-message"></p>
+          <span class="message-footer">A NOTE JUST FOR YOU · 2027</span>
+        </div>
+        <p class="finale-signoff">Here's to the moments we'll remember. <span>✦</span></p>
+      </div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
