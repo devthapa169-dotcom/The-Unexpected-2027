@@ -13,6 +13,7 @@ const launchScreen = $('#launch-screen');
 const rocket = $('#rocket');
 const launchPrompt = $('#launch-prompt');
 const finaleScreen = $('#finale-screen');
+const afterglowScreen = $('#afterglow-screen');
 const burstCanvas = $('#burst-canvas');
 const ctx = burstCanvas.getContext('2d');
 let launchStarted = false;
@@ -22,7 +23,7 @@ let burstStartedAt = 0;
 let activeTouchY = null;
 
 function showScreen(screen) {
-  [introWhite, introDark, launchScreen, finaleScreen].forEach((item) => {
+  [introWhite, introDark, launchScreen, finaleScreen, afterglowScreen].forEach((item) => {
     item.classList.add('hidden');
     item.setAttribute('aria-hidden', 'true');
   });
@@ -259,11 +260,18 @@ const finalNotes = {
 };
 
 $('#surprise-button').addEventListener('click', () => {
-  const key = $('#final-name').textContent.trim().toLowerCase();
+  const name = $('#final-name').textContent.trim();
+  const key = name.toLowerCase();
   const note = finalNotes[key] || "I hope this year brings you happiness, new opportunities and plenty of reasons to smile. ❤️";
-  $('#surprise-message').textContent = note;
-  $('#surprise-reveal').hidden = false;
-  $('#surprise-button').classList.add('revealed');
+
+  // Give the final personal note its own full-screen moment.
+  $('#afterglow-name').textContent = name;
+  $('#afterglow-message').textContent = note;
+  showScreen(afterglowScreen);
+  afterglowScreen.classList.remove('afterglow-enter');
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    afterglowScreen.classList.add('afterglow-enter');
+  }));
 });
 
 function createFireworks() {
