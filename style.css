@@ -103,3 +103,16 @@
 }
 .sky-stars{transform-origin:center;will-change:transform,opacity}
 .launch-screen.speeding .stars-front:after{background-size:100% 150px;animation:starStreaks .32s linear infinite}
+
+
+/* Replace artificial screen-wide stripes with individual star trails. */
+.launch-screen.speeding .stars-front:after{content:none!important;display:none!important}
+.star-streak-layer{position:absolute;inset:0;overflow:hidden;pointer-events:none;opacity:0;transition:opacity .35s ease;z-index:1}
+.launch-screen.speeding .star-streak-layer{opacity:1}
+.star-streak{position:absolute;top:var(--start-y);left:var(--x);width:var(--width);height:var(--length);border-radius:999px;background:linear-gradient(to bottom,rgba(225,239,255,0),rgba(225,239,255,.9) 48%,rgba(255,255,255,.98));box-shadow:0 0 5px rgba(205,225,255,.48);opacity:0;transform:translateY(-12vh);animation:individualStarFall var(--duration) linear var(--delay) infinite}
+@keyframes individualStarFall{
+  0%{opacity:0;transform:translateY(-12vh) scaleY(.45)}
+  8%{opacity:var(--glow)}
+  82%{opacity:var(--glow)}
+  100%{opacity:0;transform:translateY(125vh) scaleY(1.12)}
+}
