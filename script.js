@@ -56,9 +56,7 @@ loginForm.addEventListener('submit', async (event) => {
 
     $('#final-name').textContent = result.name;
     $('#personal-message').textContent = result.message;
-    loginScreen.classList.add('hidden');
-    loginScreen.setAttribute('aria-hidden', 'true');
-    beginIntro();
+    startLoginTransition();
   } catch (error) {
     loginError.textContent = error.message === 'Failed to fetch'
       ? 'Connection issue. Check your internet and try again.'
@@ -68,6 +66,16 @@ loginForm.addEventListener('submit', async (event) => {
     enterButton.innerHTML = 'UNLOCK YOUR SURPRISE <span aria-hidden="true">↗</span>';
   }
 });
+
+function startLoginTransition() {
+  loginScreen.classList.add('leaving');
+  window.setTimeout(() => {
+    loginScreen.classList.add('hidden');
+    loginScreen.setAttribute('aria-hidden', 'true');
+    loginScreen.classList.remove('leaving');
+    beginIntro();
+  }, 1000);
+}
 
 function beginIntro() {
   showScreen(introWhite);
