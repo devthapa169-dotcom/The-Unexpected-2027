@@ -35,9 +35,9 @@ loginForm.addEventListener('submit', async (event) => {
   event.preventDefault();
   loginError.textContent = '';
   const name = $('#friend-name').value.trim();
-  const code = $('#access-code').value.trim();
-  if (!name || !code) {
-    loginError.textContent = 'Enter both your name and secret code.';
+  const answer = $('#access-code').value.trim();
+  if (!name || !answer) {
+    loginError.textContent = 'Enter your name and puzzle answer.';
     return;
   }
 
@@ -50,7 +50,7 @@ loginForm.addEventListener('submit', async (event) => {
         'Content-Type': 'application/json',
         'apikey': SUPABASE_PUBLISHABLE_KEY
       },
-      body: JSON.stringify({ name, code })
+      body: JSON.stringify({ name, answer })
     });
     const result = await response.json();
     if (!response.ok) throw new Error(result.error || 'Could not verify those details.');
