@@ -63,3 +63,26 @@
 @keyframes rocketFly{0%{top:68%;transform:translateX(-50%) rotate(0) scale(1.18)}18%{transform:translateX(-50%) rotate(-1deg) scale(1.2)}100%{top:-58%;transform:translateX(-50%) rotate(-3deg) scale(1.28)}}
 
 .launch-screen{transition:transform 7.2s cubic-bezier(.35,.05,.2,1)}
+
+
+/* Cinematic launch refinement: prompt exits before camera movement begins. */
+.launch-prompt{transition:opacity .28s ease,transform .28s ease;will-change:opacity,transform}
+.launch-prompt.dismissed{opacity:0!important;transform:translate(-50%,-58%)!important;animation:none!important;pointer-events:none}
+.launch-caption{transition:opacity .25s ease}
+.launch-screen{transform-origin:50% 52%;transition:transform 8.2s cubic-bezier(.35,.05,.2,1)}
+.launch-screen.camera-zoom{transform:scale(1.62)}
+.rocket{will-change:top,transform}
+.rocket.fly{animation:rocketFly 8.2s cubic-bezier(.35,.02,.2,1) forwards}
+.sky-stars{will-change:transform,opacity}
+.launch-screen.speeding .stars-front{opacity:.95!important}
+.launch-screen.speeding .stars-front:after{content:"";position:absolute;inset:-30%;background:repeating-linear-gradient(180deg,transparent 0 34px,#d9e5ff88 35px,#d9e5ff00 38px,transparent 39px 76px);opacity:.75;transform:scaleY(1.8);animation:starStreaks .72s linear infinite}
+.launch-screen.speeding .stars-back{opacity:.8!important}
+@keyframes starStreaks{from{background-position:0 -120px}to{background-position:0 120px}}
+@keyframes rocketFly{
+  0%{top:68%;transform:translateX(-50%) rotate(0) scale(.78)}
+  16%{top:49%;transform:translateX(-50%) rotate(-1deg) scale(1.08)}
+  42%{top:34%;transform:translateX(-50%) rotate(-1.5deg) scale(1.48)}
+  68%{top:13%;transform:translateX(-50%) rotate(-2deg) scale(2.05)}
+  84%{top:-5%;transform:translateX(-50%) rotate(-3deg) scale(2.35)}
+  100%{top:-68%;transform:translateX(-50%) rotate(-4deg) scale(2.65)}
+}
