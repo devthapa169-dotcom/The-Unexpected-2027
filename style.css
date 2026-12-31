@@ -116,3 +116,23 @@
   82%{opacity:var(--glow)}
   100%{opacity:0;transform:translateY(125vh) scaleY(1.12)}
 }
+
+
+/* A separate, quieter final page for the personal note. */
+.afterglow-screen{isolation:isolate;display:grid;place-items:center;overflow:hidden;padding:30px 22px;background:radial-gradient(ellipse at 50% 38%,#fffdf7 0%,#f4eee5 52%,#e8dfd2 100%);color:#29251f;opacity:1}
+.afterglow-screen:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.34;background-image:radial-gradient(1px 1px at 12% 18%,#b79b6b 99%,transparent),radial-gradient(1px 1px at 84% 23%,#b79b6b 99%,transparent),radial-gradient(1px 1px at 72% 78%,#b79b6b 99%,transparent),radial-gradient(1px 1px at 22% 83%,#b79b6b 99%,transparent);background-size:230px 210px}
+.afterglow-content{position:relative;z-index:2;width:min(100%,620px);text-align:center;padding:clamp(24px,6vh,62px) 0;opacity:0;transform:translateY(24px);filter:blur(5px)}
+.afterglow-enter .afterglow-content{animation:afterglowReveal 1.25s cubic-bezier(.2,.7,.2,1) .18s forwards}
+.afterglow-eyebrow{font-size:9px;letter-spacing:.24em;color:#987a4c;margin:0 0 26px}
+.afterglow-star{font-size:20px;color:#b18e58;margin:0 auto 18px;animation:afterglowTwinkle 2.4s ease-in-out infinite}
+.afterglow-content h2{font-family:'Cormorant Garamond',serif;font-size:clamp(52px,10vw,86px);line-height:.88;font-weight:400;letter-spacing:-.035em;margin:0;color:#302b25}
+.afterglow-content h2 em{font-weight:400;color:#a27d4c}
+.afterglow-name{font-family:'DM Sans',sans-serif;font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:#90734b;margin:28px 0 13px}
+.afterglow-letter{position:relative;width:min(100%,500px);margin:0 auto;padding:30px clamp(22px,5vw,42px);background:rgba(255,255,255,.58);border:1px solid #b89b704d;box-shadow:0 18px 60px #77634512}
+.afterglow-quote{display:block;font-family:'Cormorant Garamond',serif;font-size:56px;line-height:.55;color:#b18e58}
+.afterglow-letter p{font-family:'Cormorant Garamond',serif;font-size:clamp(19px,3.8vw,25px);line-height:1.55;color:#39332b;margin:10px 0 0}
+.afterglow-signoff{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:19px;color:#776a59;margin:25px 0 32px}
+.afterglow-footer{font-size:8px;letter-spacing:.3em;color:#a18b6b}
+@keyframes afterglowReveal{0%{opacity:0;transform:translateY(24px);filter:blur(5px)}100%{opacity:1;transform:translateY(0);filter:blur(0)}}
+@keyframes afterglowTwinkle{0%,100%{opacity:.55;transform:scale(.9)}50%{opacity:1;transform:scale(1.12)}}
+@media(max-height:650px){.afterglow-content{padding:12px 0}.afterglow-eyebrow{margin-bottom:12px}.afterglow-star{margin-bottom:10px}.afterglow-content h2{font-size:clamp(44px,8vh,64px)}.afterglow-name{margin:15px 0 8px}.afterglow-letter{padding:18px 20px}.afterglow-letter p{font-size:18px}.afterglow-signoff{margin:14px 0 18px}}
