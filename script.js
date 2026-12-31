@@ -124,6 +124,23 @@ function beginLaunch() {
     stars.style.opacity = '1';
   });
 
+  // Build separate streaks so every visible trail belongs to an individual star.
+  const streakLayer = document.createElement('div');
+  streakLayer.className = 'star-streak-layer';
+  for (let i = 0; i < 42; i += 1) {
+    const streak = document.createElement('span');
+    streak.className = 'star-streak';
+    streak.style.setProperty('--x', `${Math.random() * 100}%`);
+    streak.style.setProperty('--start-y', `${Math.random() * 100}%`);
+    streak.style.setProperty('--length', `${12 + Math.random() * 46}px`);
+    streak.style.setProperty('--width', `${Math.random() > 0.82 ? 2 : 1}px`);
+    streak.style.setProperty('--duration', `${0.42 + Math.random() * 0.42}s`);
+    streak.style.setProperty('--delay', `${-Math.random() * 1.2}s`);
+    streak.style.setProperty('--glow', `${0.45 + Math.random() * 0.5}`);
+    streakLayer.appendChild(streak);
+  }
+  launchScreen.appendChild(streakLayer);
+
   window.setTimeout(() => rocket.classList.add('fly'), 120);
   // The camera-follow phase gives way to a rapid ascent with increasingly long star trails.
   window.setTimeout(() => launchScreen.classList.add('speeding'), 4400);
