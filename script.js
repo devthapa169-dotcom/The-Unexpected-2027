@@ -13,15 +13,20 @@ const puzzleHints = {
   pankaj: "Puzzle: What is Kashish's date of birth? (DDMMYYYY)",
   sneha: "Puzzle: Pankaj's back camera is from which year?",
   kashish: "Puzzle: Enter the 12-character answer I sent you separately.",
-  megha: "Puzzle: Think of a name that starts with M, K or S."
+  megha: "Hint: Name of the girl that Dev likes. 😉"
 };
 const nameAliases = { adi: 'adi', aditya: 'adi', pankaj: 'pankaj', sneha: 'sneha', kashish: 'kashish', megha: 'megha' };
 
-$('#friend-name').addEventListener('input', () => {
+function updatePuzzleHint() {
   const key = $('#friend-name').value.trim().toLocaleLowerCase('en-US');
   const recipient = nameAliases[key];
-  puzzleHint.textContent = recipient ? puzzleHints[recipient] : 'Enter your invited name to reveal your personal puzzle.';
-});
+  puzzleHint.textContent = recipient
+    ? puzzleHints[recipient]
+    : 'Enter your invited name to reveal your personal puzzle.';
+}
+$('#friend-name').addEventListener('input', updatePuzzleHint);
+$('#friend-name').addEventListener('change', updatePuzzleHint);
+$('#friend-name').addEventListener('keyup', updatePuzzleHint);
 const introWhite = $('#intro-white');
 const introDark = $('#intro-dark');
 const launchScreen = $('#launch-screen');
