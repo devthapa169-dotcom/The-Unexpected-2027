@@ -74,21 +74,38 @@ function startLoginTransition() {
     loginScreen.setAttribute('aria-hidden', 'true');
     loginScreen.classList.remove('leaving');
     beginIntro();
-  }, 1000);
+  }, 1450);
+}
+
+function crossfadeScreens(from, to, duration = 1500) {
+  to.classList.remove('hidden');
+  to.setAttribute('aria-hidden', 'false');
+  to.classList.add('crossfade-in');
+  from.classList.add('crossfade-out');
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      to.classList.remove('crossfade-in');
+    });
+  });
+  window.setTimeout(() => {
+    from.classList.add('hidden');
+    from.setAttribute('aria-hidden', 'true');
+    from.classList.remove('crossfade-out');
+  }, duration);
 }
 
 function beginIntro() {
   showScreen(introWhite);
   window.setTimeout(() => {
     if (introWhite.classList.contains('hidden')) return;
-    showScreen(introDark);
-  }, 2300);
+    crossfadeScreens(introWhite, introDark, 1500);
+  }, 2600);
   window.setTimeout(() => {
     if (introDark.classList.contains('hidden')) return;
-    showScreen(launchScreen);
+    crossfadeScreens(introDark, launchScreen, 1500);
     launchPrompt.style.animation = 'none';
     requestAnimationFrame(() => { launchPrompt.style.animation = ''; });
-  }, 4700);
+  }, 5600);
 }
 
 function beginLaunch() {
@@ -96,14 +113,17 @@ function beginLaunch() {
   launchStarted = true;
   launchPrompt.style.opacity = '0';
   $('.launch-caption').style.opacity = '0';
-  rocket.classList.add('fly');
+  rocket.style.top = '68%';
+  launchScreen.classList.add('camera-zoom');
   document.querySelectorAll('.sky-stars').forEach((stars, index) => {
-    stars.style.transition = 'transform 3.6s cubic-bezier(.25,.6,.25,1), opacity 3.6s';
-    stars.style.transform = `translateY(${index ? 55 : 35}vh) scale(1.6)`;
-    stars.style.opacity = '0.95';
+    stars.style.transition = 'transform 5.8s cubic-bezier(.35,.05,.2,1), opacity 5.8s';
+    stars.style.transform = `translateY(${index ? 105 : 75}vh) scale(2.15)`;
+    stars.style.opacity = '1';
   });
-  // Rocket animation is 3.6s; the burst starts only after it has cleared the screen.
-  window.setTimeout(startBurst, 3650);
+  // Let the rocket settle into view before the camera follows its slower ascent.
+  window.setTimeout(() => rocket.classList.add('fly'), 650);
+  // The full-screen burst begins after the rocket has cleared the upper edge.
+  window.setTimeout(startBurst, 6500);
 }
 
 launchScreen.addEventListener('click', beginLaunch);
@@ -158,7 +178,7 @@ function startBurst() {
   burstStartedAt = performance.now();
   cancelAnimationFrame(animationFrame);
   animateBurst();
-  window.setTimeout(showFinale, 1050);
+  window.setTimeout(showFinale, 1650);
 }
 
 function animateBurst() {
@@ -195,8 +215,12 @@ function animateBurst() {
 
 function showFinale() {
   cancelAnimationFrame(animationFrame);
-  burstCanvas.classList.add('hidden');
   showScreen(finaleScreen);
+  burstCanvas.classList.add('fade-out');
+  window.setTimeout(() => {
+    burstCanvas.classList.add('hidden');
+    burstCanvas.classList.remove('fade-out');
+  }, 1850);
   createFireworks();
 }
 
