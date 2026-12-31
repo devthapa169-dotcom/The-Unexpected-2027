@@ -111,19 +111,25 @@ function beginIntro() {
 function beginLaunch() {
   if (launchStarted || launchScreen.classList.contains('hidden')) return;
   launchStarted = true;
-  launchPrompt.style.opacity = '0';
+
+  // Remove the instruction before any camera/rocket movement, so it never gets zoomed.
+  launchPrompt.classList.add('dismissed');
   $('.launch-caption').style.opacity = '0';
   rocket.style.top = '68%';
+
+  // The rocket first enters the visible sky, then the camera progressively pushes in.
   launchScreen.classList.add('camera-zoom');
   document.querySelectorAll('.sky-stars').forEach((stars, index) => {
-    stars.style.transition = 'transform 7.2s cubic-bezier(.35,.05,.2,1), opacity 7.2s';
-    stars.style.transform = `translateY(${index ? 105 : 75}vh) scale(2.15)`;
+    stars.style.transition = 'transform 8.2s cubic-bezier(.35,.05,.2,1), opacity 8.2s';
+    stars.style.transform = `translateY(${index ? 115 : 85}vh) scale(2.35)`;
     stars.style.opacity = '1';
   });
-  // Let the rocket settle into view before the camera follows its slower ascent.
-  window.setTimeout(() => rocket.classList.add('fly'), 900);
-  // Follow the rocket for longer, then let a full-screen warm flash blend into the finale.
-  window.setTimeout(startBurst, 8500);
+
+  window.setTimeout(() => rocket.classList.add('fly'), 120);
+  // Build a sense of acceleration with long star trails during the final ascent.
+  window.setTimeout(() => launchScreen.classList.add('speeding'), 4400);
+  // The rocket clears the top edge before the large burst begins.
+  window.setTimeout(startBurst, 9000);
 }
 
 launchScreen.addEventListener('click', beginLaunch);
@@ -158,18 +164,18 @@ function startBurst() {
   burstCanvas.classList.remove('hidden');
   resizeCanvas();
   const cx = window.innerWidth / 2;
-  const cy = window.innerHeight * .42;
+  const cy = window.innerHeight * .10;
   particles = [];
   const colors = ['#fff3d3', '#e7c88e', '#e7a0aa', '#c7d5f4', '#f7e8c2'];
-  const count = Math.min(280, Math.floor(window.innerWidth * .34));
+  const count = Math.min(520, Math.floor(window.innerWidth * .62));
   for (let i = 0; i < count; i++) {
     const angle = Math.random() * Math.PI * 2;
-    const speed = 2 + Math.random() * (Math.max(window.innerWidth, window.innerHeight) * .012);
+    const speed = 3 + Math.random() * (Math.max(window.innerWidth, window.innerHeight) * .021);
     particles.push({
       x: cx, y: cy,
       vx: Math.cos(angle) * speed,
       vy: Math.sin(angle) * speed,
-      radius: 1 + Math.random() * 2.5,
+      radius: 1.5 + Math.random() * 3.5,
       life: 1,
       decay: .006 + Math.random() * .012,
       color: colors[Math.floor(Math.random() * colors.length)]
@@ -187,12 +193,12 @@ function animateBurst() {
   const flash = Math.max(0, 1 - elapsed / 1050);
   if (flash > 0) {
     // A soft radial core plus a translucent full-screen wash, so the whole frame blooms.
-    const wash = Math.min(.92, flash * .78);
+    const wash = Math.min(.97, flash * .9);
     ctx.fillStyle = `rgba(255,239,211,${wash})`;
     ctx.fillRect(0, 0, window.innerWidth, window.innerHeight);
-    const gradient = ctx.createRadialGradient(window.innerWidth / 2, window.innerHeight * .42, 0, window.innerWidth / 2, window.innerHeight * .42, Math.max(window.innerWidth, window.innerHeight) * .82);
-    gradient.addColorStop(0, `rgba(255,250,235,${flash * .35})`);
-    gradient.addColorStop(.55, `rgba(239,204,158,${flash * .16})`);
+    const gradient = ctx.createRadialGradient(window.innerWidth / 2, window.innerHeight * .10, 0, window.innerWidth / 2, window.innerHeight * .10, Math.max(window.innerWidth, window.innerHeight) * 1.12);
+    gradient.addColorStop(0, `rgba(255,250,235,${flash * .58})`);
+    gradient.addColorStop(.55, `rgba(239,204,158,${flash * .28})`);
     gradient.addColorStop(1, 'rgba(239,204,158,0)');
     ctx.fillStyle = gradient;
     ctx.fillRect(0, 0, window.innerWidth, window.innerHeight);
