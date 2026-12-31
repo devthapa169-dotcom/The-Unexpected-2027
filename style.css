@@ -38,3 +38,7 @@
 .burst-canvas.fade-out{opacity:0}
 @keyframes rocketFly{0%{top:68%;transform:translateX(-50%) rotate(0) scale(1.18)}20%{transform:translateX(-50%) rotate(-1deg) scale(1.2)}100%{top:-58%;transform:translateX(-50%) rotate(-3deg) scale(1.28)}}
 @media(prefers-reduced-motion:reduce){.login-card,.login-screen,.intro-screen,.launch-screen,.rocket,.burst-canvas{transition-duration:.01ms!important}}
+
+/* Crossfade the launch scene as well as the two intro cards */
+.screen.crossfade-in{opacity:0;transition:opacity 1.5s cubic-bezier(.22,.61,.36,1)}
+.screen.crossfade-out{opacity:0;transition:opacity 1.5s cubic-bezier(.22,.61,.36,1)}
