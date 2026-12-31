@@ -116,7 +116,7 @@ function beginLaunch() {
   rocket.style.top = '68%';
   launchScreen.classList.add('camera-zoom');
   document.querySelectorAll('.sky-stars').forEach((stars, index) => {
-    stars.style.transition = 'transform 5.8s cubic-bezier(.35,.05,.2,1), opacity 5.8s';
+    stars.style.transition = 'transform 7.2s cubic-bezier(.35,.05,.2,1), opacity 7.2s';
     stars.style.transform = `translateY(${index ? 105 : 75}vh) scale(2.15)`;
     stars.style.opacity = '1';
   });
