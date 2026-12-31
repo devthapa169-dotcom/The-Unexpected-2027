@@ -7,3 +7,16 @@
 @keyframes introRise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}@keyframes promptIn{to{opacity:1}}@keyframes pulse{0%,100%{opacity:.35;transform:scaleY(.7)}50%{opacity:1;transform:scaleY(1)}}@keyframes rocketFly{0%{top:120%;transform:translateX(-50%) rotate(0)}100%{top:-45%;transform:translateX(-50%) rotate(-3deg)}}@keyframes finaleIn{to{opacity:1;transform:translateY(0)}}@keyframes firework{0%{opacity:0;transform:scale(.2)}15%{opacity:1}100%{opacity:0;transform:scale(17)}}
 @media(max-height:720px){.finale-screen{align-items:flex-start}.finale-content{padding:15px 0}.finale-content h1{font-size:clamp(38px,7vw,60px)}.finale-wish{margin:14px 0}.message-card{padding:16px 20px}.message-card p{font-size:17px;margin:5px 0 12px}.finale-signoff{margin-top:12px}.login-card{padding:24px 28px}.login-copy{margin-bottom:15px}.login-card label{margin-top:12px}.login-card button{margin-top:17px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+
+/* Smoother hand-off from the private invitation to the opening scene */
+.login-screen{transition:background 1s ease}
+.login-card{transition:opacity .85s ease,transform .95s cubic-bezier(.2,.7,.2,1),filter .85s ease}
+.login-orbit,.login-bottom{transition:opacity .65s ease}
+.login-screen.leaving{background:#f7f7f5}
+.login-screen.leaving .login-card{opacity:0;transform:translateY(-14px) scale(.97);filter:blur(7px)}
+.login-screen.leaving .login-orbit,.login-screen.leaving .login-bottom{opacity:0}
+.intro-white{animation:whiteReveal .9s ease both}
+.intro-line{transform-origin:center;animation:lineReveal .9s .15s cubic-bezier(.2,.7,.2,1) both}
+.intro-dark h2 em{display:inline-block;margin-top:8px}
+@keyframes whiteReveal{from{opacity:.7}to{opacity:1}}
+@keyframes lineReveal{from{opacity:0;transform:scaleX(.15)}to{opacity:1;transform:scaleX(1)}}
