@@ -7,6 +7,20 @@ const loginScreen = $('#login-screen');
 const loginForm = $('#login-form');
 const loginError = $('#login-error');
 const enterButton = $('#enter-button');
+const puzzleHint = $('#puzzle-hint');
+const puzzleHints = {
+  adi: "Puzzle: What was the password of Pankaj's previous phone?",
+  pankaj: "Puzzle: What is Kashish's date of birth? (DDMMYYYY)",
+  sneha: "Puzzle: Pankaj's back camera is from which year?",
+  kashish: "Puzzle: Enter the 12-character answer I sent you separately.",
+  megha: "Puzzle: Think of a name that starts with M, K or S."
+};
+const allowedNames = new Set(['adi', 'pankaj', 'sneha', 'kashish', 'megha']);
+
+$('#friend-name').addEventListener('input', () => {
+  const key = $('#friend-name').value.trim().toLocaleLowerCase('en-US');
+  puzzleHint.textContent = puzzleHints[key] || 'Enter the name exactly as invited to reveal your personal puzzle.';
+});
 const introWhite = $('#intro-white');
 const introDark = $('#intro-dark');
 const launchScreen = $('#launch-screen');
@@ -36,8 +50,13 @@ loginForm.addEventListener('submit', async (event) => {
   loginError.textContent = '';
   const name = $('#friend-name').value.trim();
   const answer = $('#access-code').value.trim();
+  const normalizedName = name.toLocaleLowerCase('en-US');
   if (!name || !answer) {
     loginError.textContent = 'Enter your name and puzzle answer.';
+    return;
+  }
+  if (!allowedNames.has(normalizedName)) {
+    loginError.textContent = 'Please enter the invited name exactly as shared.';
     return;
   }
 
