@@ -121,9 +121,9 @@ function beginLaunch() {
     stars.style.opacity = '1';
   });
   // Let the rocket settle into view before the camera follows its slower ascent.
-  window.setTimeout(() => rocket.classList.add('fly'), 650);
-  // The full-screen burst begins after the rocket has cleared the upper edge.
-  window.setTimeout(startBurst, 7000);
+  window.setTimeout(() => rocket.classList.add('fly'), 900);
+  // Follow the rocket for longer, then let a full-screen warm flash blend into the finale.
+  window.setTimeout(startBurst, 8500);
 }
 
 launchScreen.addEventListener('click', beginLaunch);
@@ -178,17 +178,21 @@ function startBurst() {
   burstStartedAt = performance.now();
   cancelAnimationFrame(animationFrame);
   animateBurst();
-  window.setTimeout(showFinale, 1650);
+  window.setTimeout(showFinale, 1900);
 }
 
 function animateBurst() {
   const elapsed = performance.now() - burstStartedAt;
   ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-  const flash = Math.max(0, 1 - elapsed / 620);
+  const flash = Math.max(0, 1 - elapsed / 1050);
   if (flash > 0) {
-    const gradient = ctx.createRadialGradient(window.innerWidth / 2, window.innerHeight * .42, 0, window.innerWidth / 2, window.innerHeight * .42, Math.max(window.innerWidth, window.innerHeight) * .75);
-    gradient.addColorStop(0, `rgba(255,246,225,${flash * .95})`);
-    gradient.addColorStop(.28, `rgba(239,204,158,${flash * .5})`);
+    // A soft radial core plus a translucent full-screen wash, so the whole frame blooms.
+    const wash = Math.min(.92, flash * .78);
+    ctx.fillStyle = `rgba(255,239,211,${wash})`;
+    ctx.fillRect(0, 0, window.innerWidth, window.innerHeight);
+    const gradient = ctx.createRadialGradient(window.innerWidth / 2, window.innerHeight * .42, 0, window.innerWidth / 2, window.innerHeight * .42, Math.max(window.innerWidth, window.innerHeight) * .82);
+    gradient.addColorStop(0, `rgba(255,250,235,${flash * .35})`);
+    gradient.addColorStop(.55, `rgba(239,204,158,${flash * .16})`);
     gradient.addColorStop(1, 'rgba(239,204,158,0)');
     ctx.fillStyle = gradient;
     ctx.fillRect(0, 0, window.innerWidth, window.innerHeight);
@@ -223,6 +227,22 @@ function showFinale() {
   }, 1850);
   createFireworks();
 }
+
+const finalNotes = {
+  adi: "Let's make this year full of bakchodi and fun together 😂❤️",
+  pankaj: "I hope tera 1947 ka camera, 2027 mein convert ho jaye ❤️😂",
+  sneha: 'May your racism never fade, and may your legendary words like "guu kha", "bhadve" and "pakode" never get old. 😂 Never change your chaotic self. I hope you have a bright future filled with happiness, success and everything you\'ve been working towards! ❤️',
+  kashish: "I wish your phone never stays on silent mode this year 😂 And genuinely, I hope you score really well in your 1st semester end-term exams. All the best! ❤️",
+  megha: "Your presence has a way of making me happy and taking my mind off all the stress and tension. I hope 2027 brings you lots of happiness, beautiful moments, and success. And yes, I hope Priyanshu unblocks you too 😂❤️ Also, best of luck for your 1st semester end-term exams!"
+};
+
+$('#surprise-button').addEventListener('click', () => {
+  const key = $('#final-name').textContent.trim().toLowerCase();
+  const note = finalNotes[key] || "I hope this year brings you happiness, new opportunities and plenty of reasons to smile. ❤️";
+  $('#surprise-message').textContent = note;
+  $('#surprise-reveal').hidden = false;
+  $('#surprise-button').classList.add('revealed');
+});
 
 function createFireworks() {
   const container = $('#fireworks');
