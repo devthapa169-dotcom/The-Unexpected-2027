@@ -1,0 +1,209 @@
+const SUPABASE_URL = 'https://ukwvztohcgknwuyjdbqo.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_tIzoQOFQ2MN6833GvvkOeg_Zpb9dzk2';
+const VERIFY_ENDPOINT = `${SUPABASE_URL}/functions/v1/verify-newyear-access`;
+
+const $ = (selector) => document.querySelector(selector);
+const loginScreen = $('#login-screen');
+const loginForm = $('#login-form');
+const loginError = $('#login-error');
+const enterButton = $('#enter-button');
+const introWhite = $('#intro-white');
+const introDark = $('#intro-dark');
+const launchScreen = $('#launch-screen');
+const rocket = $('#rocket');
+const launchPrompt = $('#launch-prompt');
+const finaleScreen = $('#finale-screen');
+const burstCanvas = $('#burst-canvas');
+const ctx = burstCanvas.getContext('2d');
+let launchStarted = false;
+let animationFrame = 0;
+let particles = [];
+let burstStartedAt = 0;
+let activeTouchY = null;
+
+function showScreen(screen) {
+  [introWhite, introDark, launchScreen, finaleScreen].forEach((item) => {
+    item.classList.add('hidden');
+    item.setAttribute('aria-hidden', 'true');
+  });
+  screen.classList.remove('hidden');
+  screen.setAttribute('aria-hidden', 'false');
+}
+
+loginForm.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  loginError.textContent = '';
+  const name = $('#friend-name').value.trim();
+  const code = $('#access-code').value.trim();
+  if (!name || !code) {
+    loginError.textContent = 'Enter both your name and secret code.';
+    return;
+  }
+
+  enterButton.disabled = true;
+  enterButton.textContent = 'CHECKING YOUR INVITATION…';
+  try {
+    const response = await fetch(VERIFY_ENDPOINT, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'apikey': SUPABASE_PUBLISHABLE_KEY
+      },
+      body: JSON.stringify({ name, code })
+    });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || 'Could not verify those details.');
+
+    $('#final-name').textContent = result.name;
+    $('#personal-message').textContent = result.message;
+    loginScreen.classList.add('hidden');
+    loginScreen.setAttribute('aria-hidden', 'true');
+    beginIntro();
+  } catch (error) {
+    loginError.textContent = error.message === 'Failed to fetch'
+      ? 'Connection issue. Check your internet and try again.'
+      : error.message;
+  } finally {
+    enterButton.disabled = false;
+    enterButton.innerHTML = 'UNLOCK YOUR SURPRISE <span aria-hidden="true">↗</span>';
+  }
+});
+
+function beginIntro() {
+  showScreen(introWhite);
+  window.setTimeout(() => {
+    if (introWhite.classList.contains('hidden')) return;
+    showScreen(introDark);
+  }, 2300);
+  window.setTimeout(() => {
+    if (introDark.classList.contains('hidden')) return;
+    showScreen(launchScreen);
+    launchPrompt.style.animation = 'none';
+    requestAnimationFrame(() => { launchPrompt.style.animation = ''; });
+  }, 4700);
+}
+
+function beginLaunch() {
+  if (launchStarted || launchScreen.classList.contains('hidden')) return;
+  launchStarted = true;
+  launchPrompt.style.opacity = '0';
+  $('.launch-caption').style.opacity = '0';
+  rocket.classList.add('fly');
+  document.querySelectorAll('.sky-stars').forEach((stars, index) => {
+    stars.style.transition = 'transform 3.6s cubic-bezier(.25,.6,.25,1), opacity 3.6s';
+    stars.style.transform = `translateY(${index ? 55 : 35}vh) scale(1.6)`;
+    stars.style.opacity = '0.95';
+  });
+  // Rocket animation is 3.6s; the burst starts only after it has cleared the screen.
+  window.setTimeout(startBurst, 3650);
+}
+
+launchScreen.addEventListener('click', beginLaunch);
+launchScreen.addEventListener('touchstart', (event) => {
+  activeTouchY = event.changedTouches[0].clientY;
+}, { passive: true });
+launchScreen.addEventListener('touchend', (event) => {
+  if (activeTouchY === null) return;
+  const endY = event.changedTouches[0].clientY;
+  if (activeTouchY - endY > 20 || Math.abs(activeTouchY - endY) <= 20) beginLaunch();
+  activeTouchY = null;
+}, { passive: true });
+window.addEventListener('keydown', (event) => {
+  if (['ArrowUp', ' ', 'Enter'].includes(event.key) && !launchScreen.classList.contains('hidden')) {
+    event.preventDefault();
+    beginLaunch();
+  }
+});
+
+function resizeCanvas() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  burstCanvas.width = Math.floor(window.innerWidth * dpr);
+  burstCanvas.height = Math.floor(window.innerHeight * dpr);
+  burstCanvas.style.width = `${window.innerWidth}px`;
+  burstCanvas.style.height = `${window.innerHeight}px`;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+
+function startBurst() {
+  burstCanvas.classList.remove('hidden');
+  resizeCanvas();
+  const cx = window.innerWidth / 2;
+  const cy = window.innerHeight * .42;
+  particles = [];
+  const colors = ['#fff3d3', '#e7c88e', '#e7a0aa', '#c7d5f4', '#f7e8c2'];
+  const count = Math.min(280, Math.floor(window.innerWidth * .34));
+  for (let i = 0; i < count; i++) {
+    const angle = Math.random() * Math.PI * 2;
+    const speed = 2 + Math.random() * (Math.max(window.innerWidth, window.innerHeight) * .012);
+    particles.push({
+      x: cx, y: cy,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+      radius: 1 + Math.random() * 2.5,
+      life: 1,
+      decay: .006 + Math.random() * .012,
+      color: colors[Math.floor(Math.random() * colors.length)]
+    });
+  }
+  burstStartedAt = performance.now();
+  cancelAnimationFrame(animationFrame);
+  animateBurst();
+  window.setTimeout(showFinale, 1050);
+}
+
+function animateBurst() {
+  const elapsed = performance.now() - burstStartedAt;
+  ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+  const flash = Math.max(0, 1 - elapsed / 620);
+  if (flash > 0) {
+    const gradient = ctx.createRadialGradient(window.innerWidth / 2, window.innerHeight * .42, 0, window.innerWidth / 2, window.innerHeight * .42, Math.max(window.innerWidth, window.innerHeight) * .75);
+    gradient.addColorStop(0, `rgba(255,246,225,${flash * .95})`);
+    gradient.addColorStop(.28, `rgba(239,204,158,${flash * .5})`);
+    gradient.addColorStop(1, 'rgba(239,204,158,0)');
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, window.innerWidth, window.innerHeight);
+  }
+  particles.forEach((p) => {
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vx *= .986;
+    p.vy = p.vy * .986 + .018;
+    p.life -= p.decay;
+    if (p.life <= 0) return;
+    ctx.globalAlpha = Math.max(0, p.life);
+    ctx.fillStyle = p.color;
+    ctx.shadowBlur = 12;
+    ctx.shadowColor = p.color;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+    ctx.fill();
+  });
+  ctx.globalAlpha = 1;
+  ctx.shadowBlur = 0;
+  if (elapsed < 1450) animationFrame = requestAnimationFrame(animateBurst);
+}
+
+function showFinale() {
+  cancelAnimationFrame(animationFrame);
+  burstCanvas.classList.add('hidden');
+  showScreen(finaleScreen);
+  createFireworks();
+}
+
+function createFireworks() {
+  const container = $('#fireworks');
+  container.innerHTML = '';
+  const positions = [
+    [12, 24], [82, 19], [20, 72], [88, 68], [52, 12], [66, 82], [7, 49], [94, 43], [39, 26], [74, 51]
+  ];
+  positions.forEach(([x, y], index) => {
+    const spark = document.createElement('span');
+    spark.className = 'firework';
+    spark.style.left = `${x}%`;
+    spark.style.top = `${y}%`;
+    spark.style.animationDelay = `${(index % 5) * .38}s`;
+    container.appendChild(spark);
+  });
+}
