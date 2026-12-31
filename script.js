@@ -15,11 +15,12 @@ const puzzleHints = {
   kashish: "Puzzle: Enter the 12-character answer I sent you separately.",
   megha: "Puzzle: Think of a name that starts with M, K or S."
 };
-const allowedNames = new Set(['adi', 'pankaj', 'sneha', 'kashish', 'megha']);
+const nameAliases = { adi: 'adi', aditya: 'adi', pankaj: 'pankaj', sneha: 'sneha', kashish: 'kashish', megha: 'megha' };
 
 $('#friend-name').addEventListener('input', () => {
   const key = $('#friend-name').value.trim().toLocaleLowerCase('en-US');
-  puzzleHint.textContent = puzzleHints[key] || 'Enter the name exactly as invited to reveal your personal puzzle.';
+  const recipient = nameAliases[key];
+  puzzleHint.textContent = recipient ? puzzleHints[recipient] : 'Enter your invited name to reveal your personal puzzle.';
 });
 const introWhite = $('#intro-white');
 const introDark = $('#intro-dark');
@@ -55,7 +56,8 @@ loginForm.addEventListener('submit', async (event) => {
     loginError.textContent = 'Enter your name and puzzle answer.';
     return;
   }
-  if (!allowedNames.has(normalizedName)) {
+  const recipientKey = nameAliases[normalizedName];
+  if (!recipientKey) {
     loginError.textContent = 'Please enter the invited name exactly as shared.';
     return;
   }
@@ -69,7 +71,7 @@ loginForm.addEventListener('submit', async (event) => {
         'Content-Type': 'application/json',
         'apikey': SUPABASE_PUBLISHABLE_KEY
       },
-      body: JSON.stringify({ name, answer })
+      body: JSON.stringify({ name: recipientKey, answer })
     });
     const result = await response.json();
     if (!response.ok) throw new Error(result.error || 'Could not verify those details.');
