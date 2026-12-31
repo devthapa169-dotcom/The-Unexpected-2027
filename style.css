@@ -61,3 +61,5 @@
 /* A slower launch and a full-screen warm flash into the finale */
 .rocket.fly{animation:rocketFly 7.2s cubic-bezier(.38,.02,.25,1) forwards}
 @keyframes rocketFly{0%{top:68%;transform:translateX(-50%) rotate(0) scale(1.18)}18%{transform:translateX(-50%) rotate(-1deg) scale(1.2)}100%{top:-58%;transform:translateX(-50%) rotate(-3deg) scale(1.28)}}
+
+.launch-screen{transition:transform 7.2s cubic-bezier(.35,.05,.2,1)}
